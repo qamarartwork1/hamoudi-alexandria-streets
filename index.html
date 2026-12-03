@@ -554,7 +554,7 @@ function storyUpd(dt){rushUpd(dt);
 // ===== ركوب الموتوسيكل والفيسبا + عربيتي وتزويقها =====
 var MY={g:null,x:0,z:0,hd:0,l:null};
 const MYS={car:{n:'سيدان',p:0,mx:20,st:2.1},suv:{n:'SUV',p:800,mx:19,st:2},sports:{n:'سبورت',p:1500,mx:26,st:2.4},mazda:{n:'مازدا RX-7 🏎️',p:3000,mx:30,st:2.6}},MYC=['#e63946','#f4a261','#e9c46a','#2a9d8f','#1d3557','#ffffff','#2b2d42','#9b5de5'];
-function nearCar(){let b=null,bd=4.6;for(const c of TC){const d=hy(px-c.g.position.x,pz-c.g.position.z);if(d<bd){bd=d;b=c}}return b}
+function nearCar(){let b=null,bd=ACTR;for(const c of TC){const d=hy(px-c.g.position.x,pz-c.g.position.z);if(d<bd){bd=d;b=c}}return b}
 function faceSprite(g){if(!FCT)FCT=new THREE.TextureLoader().load($('av').src);const fc=new THREE.Sprite(new THREE.SpriteMaterial({map:FCT,transparent:true}));fc.scale.set(.8,.8,1);fc.position.set(-.45,1.55,.15);g.add(fc);return fc}
 function enterCar(){if(veh||mgS)return;const c=nearCar();if(!c)return;TC.splice(TC.indexOf(c),1);const g=c.g,bike=!!g.userData.hw;
  veh={g,hd:c.hd,v:Math.max(0,c.v),mx:bike?(g.userData.len>2.05?26:21):(g.userData.len>4.5?17:20),st:bike?2.8:2.1,rad:bike?1:1.9,bike,hurt:0};px=g.position.x;pz=g.position.z;
@@ -568,7 +568,7 @@ function myCar(){const k=(SV.mc&&SV.mc.k)||'car',col=(SV.mc&&SV.mc.col)||'#c0c4c
  else g=carGLB(MD.t[k]?k:'car',col);return g}
 function makeMy(){if(!MD.ok||!MD.t.mazda)return;if(MY.g)sc.remove(MY.g);const g=myCar();if(!MY.g||MY.reset){const w=GW(-4.4,9.8);MY.x=w[0];MY.z=w[1];MY.hd=Math.atan2(GF[1],-GF[0])}MY.reset=0;g.position.set(MY.x,0,MY.z);g.rotation.y=MY.hd;MY.g=g;if(veh&&veh.my)veh.g=g;if(!MY.l)MY.l=lbl('🚗 عربيتي',0,3.8,0,'#9ad8ff',7)}
 function myUpd(){if(MD.ok&&!MY.g)makeMy();if(MY.l){MY.l.position.set(MY.x,3.8,MY.z);MY.l.visible=!!MY.g&&!veh&&hy(px-MY.x,pz-MY.z)<90}}
-const nearMy=()=>MY.g&&!veh&&hy(px-MY.x,pz-MY.z)<4.6;
+const nearMy=()=>MY.g&&!veh&&hy(px-MY.x,pz-MY.z)<ACTR;
 function enterMy(){if(veh||mgS||!MY.g)return;const sp=MYS[(SV.mc&&SV.mc.k)||'car']||MYS.car;veh={g:MY.g,hd:MY.hd,v:0,mx:sp.mx,st:sp.st,rad:1.9,bike:false,hurt:0,my:1};px=MY.x;pz=MY.z;P.visible=false;veh.fc=faceSprite(MY.g);toast('🚗 ركبت عربيتك: العصا للقيادة · اضغط 🔧 للنزول')}
 const cpd=document.createElement('div');cpd.id='cp';cpd.className='ov hide';document.body.appendChild(cpd);
 function carPanel(){$('pn').classList.add('hide');SV.own=SV.own||['car'];const cur=(SV.mc&&SV.mc.k)||'car';let h='<div class="in"><h1>🚗 عربيتي</h1><div class="sub">💰 '+Math.round(SV.m)+' · الحالية: '+MYS[cur].n+'</div>';
@@ -656,7 +656,7 @@ gsd.onclick=e=>{const b=e.target.closest('button');if(!b)return;const a=b.datase
 const jz=$('jz'),jk=$('jk');function jm(e){const q=jz.getBoundingClientRect(),dx=e.clientX-(q.left+64),dy=e.clientY-(q.top+64),d=Math.min(1,hy(dx,dy)/50),a=Math.atan2(dy,dx);jv.x=Math.cos(a)*d;jv.y=Math.sin(a)*d;jk.style.transform='translate('+jv.x*40+'px,'+jv.y*40+'px)'}
 jz.addEventListener('pointerdown',e=>{jz.setPointerCapture&&jz.setPointerCapture(e.pointerId);jm(e)});jz.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch')jm(e)});const jr=()=>{jv.x=jv.y=0;jk.style.transform=''};jz.addEventListener('pointerup',jr);jz.addEventListener('pointercancel',jr);
 let lx=0;const cv=$('c');cv.addEventListener('pointerdown',e=>{lx=e.clientX});cv.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='touch'){cy-=(e.clientX-lx)*.007}lx=e.clientX});
-const act=()=>{if(!on||mgS)return;if(veh){exitCar();return}const[b,bd]=near();if(bd<4.5)openMG(b);else if(nnp())talk(nnp());else if(hit(GDX,GDZ,5))panel('u');else if(hit(LDX,LDZ,5))panel('v');else if(nearMy())enterMy();else enterCar()};
+const ACTR=6;const act=()=>{if(!on||mgS)return;if(veh){exitCar();return}const[b,bd]=near();if(bd<ACTR)openMG(b);else if(nnp())talk(nnp());else if(hit(GDX,GDZ,5))panel('u');else if(hit(LDX,LDZ,5))panel('v');else if(nearMy())enterMy();else enterCar()};
 $('ac').addEventListener('pointerdown',e=>{e.preventDefault();act()});$('sp').addEventListener('pointerdown',()=>K.sh=1);$('sp').addEventListener('pointerup',()=>K.sh=0);$('sp').addEventListener('pointercancel',()=>K.sh=0);
 addEventListener('keydown',e=>{K[e.key.toLowerCase()]=1;if(e.key==='Shift')K.sh=1;if(e.key==='e'||e.key==='E')act();if(e.key===' '){e.preventDefault();dq()}});addEventListener('keyup',e=>{K[e.key.toLowerCase()]=0;if(e.key==='Shift')K.sh=0});
 $('sb').onclick=()=>{snd=!snd;$('sb').textContent=snd?'🔊':'🔇';if(!snd&&window.speechSynthesis)try{speechSynthesis.cancel()}catch(e){}};
@@ -687,7 +687,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  for(const u of PU){u.s.position.y=1.4+Math.sin(t*3+u.x)*.25;if(hy(px-u.x,pz-u.z)<(SV.v[3]?3.5:2.2)){{const n=u.big?3:1;SV.p+=n;SV.pt=(SV.pt||0)+n;FX.coin();toast('⚙️ قطعة غيار +'+n)}sc.remove(u.s);PU.splice(PU.indexOf(u),1);spawnU();save();break}}
  if((ic+=dt)>5){ic=0;if(SV.v[1]){SV.m+=3;save()}}
  if((vt-=dt)<=0){vt=rnd(12,18);const q=pk(VN);toast('🗣️ '+q);if(Math.random()<.5)say(q,1,1.05)}if(pz<-40&&(wvT-=dt)<=0){wvT=4;FX.wave()}
- xs(dt);const[nb,nd]=near();let h='',tgt=null;if(mgS)h='';else if(veh)h='🚗 اضغط 🔧 للنزول';else if(nd<4.5)h='🔧 اضغط للتصليح: '+nb.ft;else if(nnp())h='💬 اضغط للكلام مع '+nnp().nm;else if(nearMy())h='🚗 اضغط 🔧 لركوب عربيتك';else if(nearCar())h='🚗 اضغط 🔧 للركوب';else if(hit(GDX,GDZ,5))h='🏪 اضغط لدخول الورشة (تطوير)';else if(hit(LDX,LDZ,5))h='💡 اضغط لدخول معمل الاختراع';$('hint').textContent=h;
+ xs(dt);const[nb,nd]=near();let h='',tgt=null;if(mgS)h='';else if(veh)h='🚗 اضغط 🔧 للنزول';else if(nd<ACTR)h='🔧 اضغط للتصليح: '+nb.ft;else if(nnp())h='💬 اضغط للكلام مع '+nnp().nm;else if(nearMy())h='🚗 اضغط 🔧 لركوب عربيتك';else if(nearCar())h='🚗 اضغط 🔧 للركوب';else if(hit(GDX,GDZ,5))h='🏪 اضغط لدخول الورشة (تطوير)';else if(hit(LDX,LDZ,5))h='💡 اضغط لدخول معمل الاختراع';$('hint').textContent=h;
  mgUpd(dt);invVis(dt);rainUpd(dt);ltUpd(dt);engUpd(dt);catUpd(dt);sepUpd();zoneUpd();droneUpd(dt);statUpd(dt);storyUpd(dt);myUpd();vcUpd(dt);fovUpd(dt);hlUpd();gpsUpd(dt);
  tgt=gpsNext()||(nb?[nb.x,nb.z]:[GDX,GDZ]);$('ar').style.transform='rotate('+(Math.atan2(tgt[1]-pz,tgt[0]-px)*180/Math.PI+cy*180/Math.PI+90-90)+'deg)';
  {const D=(K.sh?8.5:7.5)+(veh?[3.5,8,3.5][veh.cam|0]:0),sx=Math.sin(cy),sz=Math.cos(cy);let f=1;while(f>.25){const q=bpush(px+sx*D*f,pz+sz*D*f,1,1);if(q[0]===px+sx*D*f&&q[1]===pz+sz*D*f)break;f-=.15}cam.position.lerp(CV3.set(px+sx*D*f,4.6-(1-f)*2.2+(veh&&veh.cam===1?2.2:0),pz+sz*D*f),Math.min(1,dt*6))}if(veh&&veh.cam===2){const h=veh.hd,fx=Math.sin(h),fz=Math.cos(h);cam.position.set(px+fx*(veh.bike?.1:.5),veh.bike?1.55:1.35,pz+fz*(veh.bike?.1:.5));cam.lookAt(px+fx*30,1.2,pz+fz*30)}else cam.lookAt(px,1.5,pz);
