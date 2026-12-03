@@ -35,6 +35,23 @@ h1{margin:6px 0 0;font-size:30px;color:var(--gd)}.sub{color:var(--mu);font-size:
 .hint{color:var(--mu);font-size:12px;line-height:1.8;margin-top:10px}
 #ex{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}#ex button{font-size:30px;padding:16px;border:0;border-radius:14px;background:#243050;color:#fff}#ex button.on{background:#ffd23f;color:#000;transform:scale(1.06)}
 .spn{width:46px;height:46px;border:4px solid #243050;border-top-color:var(--gd);border-radius:50%;margin:0 auto 12px;animation:spn 1s linear infinite}@keyframes spn{to{transform:rotate(360deg)}}html,body{overscroll-behavior:none}
+
+@media (orientation: landscape) and (max-height: 560px){
+ #mm{width:72px;height:72px;left:8px;top:calc(env(safe-area-inset-top,0px) + 56px)}
+ #jz{width:104px;height:104px;left:14px;bottom:calc(10px + env(safe-area-inset-bottom,0px))}
+ #jk{width:46px;height:46px;margin:-23px}
+ .bt{width:62px;height:62px;font-size:25px}
+ #ac{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+ #sp{bottom:calc(10px + env(safe-area-inset-bottom,0px));width:54px;height:54px;font-size:21px}
+ #ts{bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+ #hint{bottom:calc(92px + env(safe-area-inset-bottom,0px));font-size:12px}
+ #av{width:32px;height:32px}#mn{font-size:15px}#pt,#rp{font-size:11px}
+ #tl{padding:3px 8px;gap:6px}#tr{font-size:11px}
+ .ib{width:30px;height:30px;font-size:14px}
+ #ar{font-size:26px;top:calc(env(safe-area-inset-top,0px) + 66px)}
+ .hero img{height:110px}h1{font-size:22px}.in{max-width:620px}
+ .btn{padding:9px 18px;font-size:16px;margin-top:6px}
+}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud" class="hide">
