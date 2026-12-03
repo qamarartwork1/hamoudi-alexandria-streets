@@ -16,6 +16,7 @@ Credit is not required by CC0. It is given here as thanks.
 
 Street layout comes from OpenStreetMap. (c) OpenStreetMap contributors, ODbL: https://www.openstreetmap.org/copyright
 
-## Other
+## Code libraries (bundled in `lib/`)
 
-Draco decoder, three.js r128 and its example loaders are loaded from the jsDelivr and cdnjs CDNs (MIT licensed).
+- three.js r128 and its example addons (GLTFLoader, SkeletonUtils, DRACOLoader, EffectComposer, RenderPass, ShaderPass, MaskPass, UnrealBloomPass, CopyShader, LuminosityHighPassShader), in `lib/vendor.js`. MIT license, Copyright 2010-2021 three.js Authors: https://github.com/mrdoob/three.js/blob/r128/LICENSE
+- Draco decoder (JavaScript build from the three.js r128 examples), in `lib/draco_decoder.js`. Apache License 2.0, Google: https://github.com/google/draco/blob/master/LICENSE
