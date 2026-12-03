@@ -157,11 +157,19 @@ const DR=RD.filter(r=>r.t!=='footway'&&r.t!=='service'),nodeAt=(tx,tz,mn,fx,fz)=
  site=(fx,fz,mn)=>{const L=[];for(const r of DR)for(let i=0;i+3<r.p.length;i+=2){const x=r.p[i],z=r.p[i+1];if(!mn||hy(x-fx,z-fz)>mn)L.push([x,z,r.p[i+2]-x,r.p[i+3]-z,hy(x,z)])}L.sort((a,b)=>a[4]-b[4]);for(const n of L.slice(0,500)){const l=hy(n[2],n[3])||1;for(const d of [13,16,19])for(const sg of [1,-1]){const x=n[0]-n[3]/l*d*sg,z=n[1]+n[2]/l*d*sg,q=bpush(x,z,10);if(q[0]===x&&q[1]===z)return{x,z,n}}}const n=L[0],l=hy(n[2],n[3])||1;return{x:n[0]-n[3]/l*13,z:n[1]+n[2]/l*13,n}},s1=site(0,0,0),s2=site(s1.n[0],s1.n[1],90),g1=s1.n,g2=s2.n,GX=s1.x,GZ=s1.z,LX=s2.x,LZ=s2.z,SX=g1[0],SZ=g1[1];
 const GF=[(SX-GX)/hy(SX-GX,SZ-GZ),(SZ-GZ)/hy(SX-GX,SZ-GZ)],LF=[(g2[0]-LX)/hy(g2[0]-LX,g2[1]-LZ),(g2[1]-LZ)/hy(g2[0]-LX,g2[1]-LZ)],gl2=(cx,cz,f)=>(lx,lz)=>[cx+f[1]*lx+f[0]*lz,cz-f[0]*lx+f[1]*lz],GW=gl2(GX,GZ,GF),LW=gl2(LX,LZ,LF);
 function shop(cx,cz,f,w,d,h,col,rf,sign,scol,dw){const W=gl2(cx,cz,f),g=new THREE.Group();g.position.set(cx,0,cz);g.rotation.y=Math.atan2(f[0],f[1]);sc.add(g);
- bx(w,h,d,col,0,h/2,0,g);bx(w+.6,.5,d+.6,rf,0,h+.25,0,g);const dh=h*.72;bx(dw+.6,dh+.3,.25,'#1a1a1a',0,(dh+.3)/2,d/2+.02,g);bx(dw,dh,.12,'#0c0c0c',0,dh/2,d/2+.06,g);
+ {const c=cvs(256,256),q=c.getContext('2d');q.fillStyle=col;q.fillRect(0,0,256,256);q.fillStyle='rgba(255,255,255,.08)';for(let x=0;x<256;x+=64)q.fillRect(x,0,3,256);for(let y=24;y<200;y+=24)q.fillRect(0,y,256,2);q.fillStyle='rgba(0,0,0,.25)';q.fillRect(0,206,256,50);q.fillStyle=rf;q.fillRect(0,0,256,12);
+  const m=new THREE.Mesh(BX,new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(c)}));m.scale.set(w,h,d);m.position.set(0,h/2,0);g.add(m)}
+ bx(w+.6,.5,d+.6,rf,0,h+.25,0,g);const dh=h*.72;bx(dw+.6,dh+.3,.25,'#1a1a1a',0,(dh+.3)/2,d/2+.02,g);bx(dw,dh,.12,'#0c0c0c',0,dh/2,d/2+.06,g);
  const c=cvs(128,128),q=c.getContext('2d');q.fillStyle='#b8bcc2';q.fillRect(0,0,128,128);q.strokeStyle='#868b92';q.lineWidth=3;for(let y=6;y<128;y+=12){q.beginPath();q.moveTo(0,y);q.lineTo(128,y);q.stroke()}
  const door=new THREE.Mesh(BX,new THREE.MeshLambertMaterial({map:new THREE.CanvasTexture(c)}));door.scale.set(dw,dh*.55,.14);door.position.set(0,dh-dh*.275,d/2+.16);g.add(door);
  for(const s of [-1,1])bx(1.5,1.3,.12,'#9ad8ff',s*(dw/2+(w-dw)/4),h*.5,d/2+.07,g); for(const s of [-1,1])bx(.35,dh+.4,.35,'#ffd23f',s*(dw/2+.25),(dh+.4)/2,d/2+.14,g);bx(dw+1.1,.35,.35,'#ffd23f',0,dh+.3,d/2+.14,g);bx(dw+2.6,.25,1.8,rf,0,dh+.95,d/2+.95,g);{const il=new THREE.Mesh(BX,new THREE.MeshBasicMaterial({color:'#ffe9a8'}));il.scale.set(dw*.7,.12,.5);il.position.set(0,dh*.9,d/2-.8);g.add(il)}
- const p=W(0,d/2+.5);lbl(sign,p[0],h+1.6,p[1],scol,12);
+ const stx=sign.replace(/[^\u0600-\u06FF\s]/g,'').trim(),bw=w*.82,bh=bw*192/1024;
+ {const c=cvs(1024,192),q=c.getContext('2d');q.fillStyle='#10192e';q.fillRect(0,0,1024,192);q.strokeStyle=rf;q.lineWidth=14;q.strokeRect(10,10,1004,172);q.fillStyle=scol;q.font='bold 104px Tahoma,Arial';q.textAlign='center';q.textBaseline='middle';q.fillText(stx,512,102);
+  bx(bw+.3,bh+.3,.15,'#1b1b1b',0,h+.5+(bh+.3)/2,d/2+.18,g);const sb=new THREE.Mesh(new THREE.PlaneGeometry(bw,bh),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c)}));sb.position.set(0,h+.5+(bh+.3)/2,d/2+.3);g.add(sb)}
+ for(const s of [-1,1]){for(const k of [-1,1]){bx(.1,1.55,1.75,'#ffd23f',s*(w/2+.05),h*.55,k*d*.23,g);bx(.12,1.3,1.5,'#9ad8ff',s*(w/2+.09),h*.55,k*d*.23,g)}
+  const dr=new THREE.Mesh(CY,M('#c1121f'));dr.scale.set(.38,.95,.38);dr.position.set(s*(dw/2+1.5),.47,d/2+.8);g.add(dr)}
+ bx(1.4,.8,1.1,'#aeb4bc',-w*.25,h+.9,-d*.1,g);bx(1.1,.6,.9,'#aeb4bc',w*.2,h+.8,-d*.2,g);
+
  const poly=[];[[-w/2,-d/2],[w/2,-d/2],[w/2,d/2],[-w/2,d/2]].forEach(a=>{const r=W(a[0],a[1]);poly.push(r[0],r[1])});const xs2=[poly[0],poly[2],poly[4],poly[6]],zs2=[poly[1],poly[3],poly[5],poly[7]];BZ.push({p:poly,x0:Math.min(...xs2),x1:Math.max(...xs2),z0:Math.min(...zs2),z1:Math.max(...zs2)});
  return{door,dh,o:0}}
 const GS=shop(GX,GZ,GF,12,8,5.5,'#2b3a55','#2f7bff','🔧 ورشة حمودي الديسكو','#ffd23f',5),LS=shop(LX,LZ,LF,9,7,5,'#3a2b55','#ffd23f','💡 معمل الاختراع','#9ad8ff',3.6),
