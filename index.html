@@ -206,7 +206,7 @@ function human(o){const g=new THREE.Group(),sk=o.sk||'#c68a5a',G=(p,x,y,z)=>{con
  const L=leg(-.095),R=leg(.095),AL=arm(-.235),AR=arm(.235);AL[0].rotation.z=.07;AR[0].rotation.z=-.07;
  if(o.h){const c=cvs(128,48),q=c.getContext('2d');q.fillStyle='#fff';q.font='bold 34px Arial';q.textAlign='center';q.textBaseline='middle';q.fillText('ONYR',64,26);const p=new THREE.Mesh(new THREE.PlaneGeometry(.22,.08),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));p.position.set(0,.34,.127);tr.add(p);
   const st=bx(.018,.5,.01,'#151517',0,.26,.118,tr);st.rotation.z=.5;bx(.19,.12,.06,'#151517',-.15,-.05,.15,tr);const ch=new THREE.Mesh(new THREE.TorusGeometry(.075,.004,6,18),mt('#cfd3d8'));ch.rotation.x=1.2;ch.position.set(0,.45,.06);tr.add(ch)}
- g.userData={hp,tr,hd,nk,L,R,AL,AR,ph:0,sm:0,lean:0};g.scale.setScalar(.94);if(!o.lt)g.traverse(m=>{if(m.isMesh)m.castShadow=true});sc.add(g);HUM.push(g);if(SKINP.length){try{skAttach(g,SKINP[HUM.length%SKINP.length])}catch(e){}}return g}
+ g.userData={hp,tr,hd,nk,L,R,AL,AR,ph:0,sm:0,lean:0,o};g.scale.setScalar(.94);if(!o.lt)g.traverse(m=>{if(m.isMesh)m.castShadow=true});sc.add(g);HUM.push(g);if(SKINP.length){try{skAttach(g,skPick(g))}catch(e){}}return g}
 function walk(g,sp,t,wk){const u=g.userData,dt=DT;u.sm+=(sp-u.sm)*Math.min(1,dt*7);const sm=u.sm,r=cl((sm-2.4)/2.6,0,1),w=cl(sm/1.1,0,1);u.ph+=dt*sm/(1.4+1.5*r);const a=u.ph*Math.PI*2,s=Math.sin(a),A=(.45+.4*r)*w;if(u.sk)skWalk(u,a,A,w,r);
  const lg=(q,ph)=>{const sa=Math.sin(a+ph),ca=Math.cos(a+ph),th=-sa*A,kn=((.12+.95*r)*Math.max(0,ca-.1)+.1*w*Math.max(0,-ca));q[0].rotation.x=th;q[1].rotation.x=kn;q[2].rotation.x=-(th+kn)*.7};lg(u.L,0);lg(u.R,Math.PI);
  const am=(q,sg)=>{q[0].rotation.x=sg*s*(.4+.45*r)*w+(1-w)*.05;q[1].rotation.x=-(.2+.95*r)*w-.12-(1-w)*.05;q[0].rotation.z=-sg*.06};am(u.AL,1);am(u.AR,-1);
@@ -231,7 +231,7 @@ function spawnB(){const q=roadPos(),g=vcl(pk(['#e63946','#f4a261','#2a9d8f','#e9
 // ===== شخصيات ثانوية + أداء =====
 let bp=0,tea=0,kid=null,kT=45,mmf=0,fq=0,fn=0,fcn=0,pr=Math.min(devicePixelRatio||1,1.75);let prMax=pr;const NPCS=[],OW=[],QS=[{k:'fix',n:3,rw:250},{k:'pt',n:6,rw:200},{k:'fix',n:5,rw:450}];rd.shadowMap.autoUpdate=false;
 let lowN=0;function perf(dt){rd.shadowMap.needsUpdate=(fcn++%3)===0;fq+=dt;fn++;if(fq>1.5){const f=fn/fq;fq=fn=0;if(showFps)$('fp').textContent=Math.round(f)+' FPS · '+(SV.ql||'-')+' · '+rd.info.render.calls+' draw';if(f<38&&pr>.6){pr=Math.max(.6,pr-.2);rd.setPixelRatio(pr);rs()}else if(f>57&&pr<prMax){pr=Math.min(prMax,pr+.1);rd.setPixelRatio(pr);rs()}if(f<26){if(++lowN>=3){if(SV.ql!=='h')sun.castShadow=false;bloomOn=false;DRW=Math.max(70,DRW-20)}}else lowN=0}}
-function mkN(nm,x,z,o,ln,pt,fn2){{const bq=bpush(x,z,1.3);x=bq[0];z=bq[1]}const g=human(Object.assign({lt:1},o));g.position.set(x,0,z);const l=lbl(nm,x,3.4,z,'#fff',6);l.material.depthTest=true;NPCS.push({nm,g,l,x,z,ln,pt,fn:fn2,ry:0})}
+function mkN(nm,x,z,o,ln,pt,fn2){{const bq=bpush(x,z,1.3);x=bq[0];z=bq[1]}const g=human(Object.assign({lt:1},o));g.userData.nm=nm;g.position.set(x,0,z);const l=lbl(nm,x,3.4,z,'#fff',6);l.material.depthTest=true;NPCS.push({nm,g,l,x,z,ln,pt,fn:fn2,ry:0})}
 {const q=pk(DRL),pp=pathAt(q,q.L*.5);
 mkN('عم سيد القهوجي',...LW(5,6.4),{te:'#6b705c',pa:'#2b2d42',sh:'#222',hr:'#bbb'},['الشاي بالنعناع يا حمودي!','أول كوباية على حسابي','تعالى استريح يا ريس'],.75,'tea');
 mkN('الحاج صلاح',...GW(2.4,6.8),{te:'#e9e2d0',pa:'#3d405b',sh:'#222',hr:'#ddd',sk:'#b57a50'},['الورشة دي أنا اللي بنيتها يا ابني','عندي ليك شغلانة','الصنعة دي ذهب'],.65,'quest');
@@ -281,9 +281,37 @@ function onModels(){if(!MD.ok)return;try{
 // ===== شخصيات 3D (CC0 Quaternius) =====
 const SKINN=['chars/chars/chars/Casual.glb','chars/15-Casual2.glb','chars/13-Worker.glb','chars/17-W_Casual.glb'];
 const _sq1=new THREE.Quaternion(),_sq2=new THREE.Quaternion();
+const SKG=new Map(),_tc=new THREE.Color(),_W=new THREE.Color(1,1,1);
+function skHex(h,l){_tc.set(h);if(l)_tc.lerp(_W,l);return _tc.convertSRGBToLinear().clone()}
+function skPick(g){const u=g.userData,o=u.o||{},nm=u.nm||'',A=k=>SKINP[k]||SKINP.find(Boolean);
+ if(o.h)return A(0);
+ if(/^(أم |ست |سلمى)/.test(nm))return A(3);
+ if(/رجب|الأمين/.test(nm))return A(1);
+ if(/عوضين|بيومي|الكاوتش/.test(nm))return A(2);
+ let h=0;const key=nm||String(HUM.indexOf(g));for(let i=0;i<key.length;i++)h=(h*31+key.charCodeAt(i))|0;
+ return A(Math.abs(h)%2);}
+function skTint(root,kind,o,bald){
+ if(kind>2)return;
+ const key=[kind,o.sk,o.hr,o.te,o.pa,o.sh,bald].join('|');
+ root.traverse(m=>{if(!m.isMesh||!m.geometry.attributes.color)return;
+  const ck=m.geometry.uuid+key;let ng=SKG.get(ck);
+  if(!ng){ng=m.geometry.clone();const p=ng.attributes.position,c=ng.attributes.color;
+   const sk=skHex(o.sk||'#c68a5a',.45),hr=bald?sk:skHex(o.hr||'#222'),te=o.te&&skHex(o.te),pa=o.pa&&skHex(o.pa),sh=o.sh&&skHex(o.sh);
+   const q=v=>Math.round(v*8)/8;
+   for(let i=0;i<p.count;i++){const r=q(c.getX(i)),g2=q(c.getY(i)),b=q(c.getZ(i)),y=p.getY(i);let t=null;
+    if(r===.625&&g2===.375&&b===.25)t=sk;
+    else if(r===.125&&g2===0&&b===0&&y>(kind===0?1.6:1.5))t=hr;
+    else if(kind===0&&r===.125&&g2===0&&b===.125)t=y<.93?pa:te;
+    else if(kind===0&&r===.5&&g2===.5&&b===.5&&y<.14)t=sh;
+    else if(kind===1&&r===.25&&g2===.25&&b===.25&&y>1&&y<1.57)t=te;
+    else if(kind===1&&r===.75&&g2===.75&&b===.75&&y<1.05)t=pa;
+    if(t)c.setXYZ(i,t.r,t.g,t.b)}
+   c.needsUpdate=true;SKG.set(ck,ng)}
+  m.geometry=ng})}
 function skAttach(g,proto){
  if(!proto||!g||g.userData.sk)return;
  const root=THREE.SkeletonUtils.clone(proto);
+ {const o=g.userData.o||{};skTint(root,proto.userData.kind,o.lt?o:Object.assign({},o,{sk:'#c68a5a'}),!!o.h)}
  const bones={};root.traverse(o=>{if(o.isBone)bones[o.name]=o});
  if(!bones.Hips||!bones.UpperLegL)return;
  g.traverse(o=>{if(o.isMesh){o.visible=false;o.userData.prim=true}});
@@ -322,10 +350,10 @@ function skWalk(u,a,A,w,r){
 }
 (function(){if(!THREE.GLTFLoader||!THREE.SkeletonUtils)return;const ld=new THREE.GLTFLoader();if(THREE.DRACOLoader){const dl=new THREE.DRACOLoader();dl.setDecoderPath('https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/draco/gltf/');ld.setDRACOLoader(dl);}let n=0;
  const fin=()=>{if(++n<SKINN.length)return;
-  if(!SKINP.length)return;
-  HUM.forEach((g,i)=>{try{skAttach(g,SKINP[i%SKINP.length])}catch(e){}});
+  if(!SKINP.some(Boolean))return;
+  HUM.forEach((g,i)=>{try{skAttach(g,skPick(g))}catch(e){}});
   try{console.log('skins attached',HUM.length)}catch(e){}};
- SKINN.forEach(f=>ld.load(f,g=>{SKINP.push(g.scene);fin()},undefined,()=>{fin()}));
+ SKINN.forEach((f,k)=>ld.load(f,g=>{SKINP[k]=g.scene;g.scene.userData.kind=k;fin()},undefined,()=>{fin()}));
 })();
 // ===== تطوير: إشارات مرور شغالة، سارينة، مفتاح ربط، مطر، هدير شارع، تصادم الناس مع المباني =====
 let rainOn=false,ENG=null;const LG=[];
@@ -690,7 +718,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  xs(dt);const[nb,nd]=near();let h='',tgt=null;if(mgS)h='';else if(veh)h='🚗 اضغط 🔧 للنزول';else if(nd<ACTR)h='🔧 اضغط للتصليح: '+nb.ft;else if(nnp())h='💬 اضغط للكلام مع '+nnp().nm;else if(nearMy())h='🚗 اضغط 🔧 لركوب عربيتك';else if(nearCar())h='🚗 اضغط 🔧 للركوب';else if(hit(GDX,GDZ,5))h='🏪 اضغط لدخول الورشة (تطوير)';else if(hit(LDX,LDZ,5))h='💡 اضغط لدخول معمل الاختراع';$('hint').textContent=h;
  mgUpd(dt);invVis(dt);rainUpd(dt);ltUpd(dt);engUpd(dt);catUpd(dt);sepUpd();zoneUpd();droneUpd(dt);statUpd(dt);storyUpd(dt);myUpd();vcUpd(dt);fovUpd(dt);hlUpd();gpsUpd(dt);
  tgt=gpsNext()||(nb?[nb.x,nb.z]:[GDX,GDZ]);$('ar').style.transform='rotate('+(Math.atan2(tgt[1]-pz,tgt[0]-px)*180/Math.PI+cy*180/Math.PI+90-90)+'deg)';
- {const D=(K.sh?8.5:7.5)+(veh?[3.5,8,3.5][veh.cam|0]:0),sx=Math.sin(cy),sz=Math.cos(cy);let f=1;while(f>.25){const q=bpush(px+sx*D*f,pz+sz*D*f,1,1);if(q[0]===px+sx*D*f&&q[1]===pz+sz*D*f)break;f-=.15}cam.position.lerp(CV3.set(px+sx*D*f,4.6-(1-f)*2.2+(veh&&veh.cam===1?2.2:0),pz+sz*D*f),Math.min(1,dt*6))}if(veh&&veh.cam===2){const h=veh.hd,fx=Math.sin(h),fz=Math.cos(h);cam.position.set(px+fx*(veh.bike?.1:.5),veh.bike?1.55:1.35,pz+fz*(veh.bike?.1:.5));cam.lookAt(px+fx*30,1.2,pz+fz*30)}else cam.lookAt(px,1.5,pz);
+ {const D=(K.sh?8.5:7.5)+(veh?[3.5,8,3.5][veh.cam|0]:0),sx=Math.sin(cy),sz=Math.cos(cy);let f=1;const okc=ff=>[1,.7,.4].every(s=>{const X=px+sx*D*ff*s,Z=pz+sz*D*ff*s,q=bpush(X,Z,s===1?1.8:1,1);return q[0]===X&&q[1]===Z});while(f>.12&&!okc(f))f-=.08;cam.position.lerp(CV3.set(px+sx*D*f,4.6+(1-f)*1.4+(veh&&veh.cam===1?2.2:0),pz+sz*D*f),Math.min(1,dt*(f<1?12:6)))}if(veh&&veh.cam===2){const h=veh.hd,fx=Math.sin(h),fz=Math.cos(h);cam.position.set(px+fx*(veh.bike?.1:.5),veh.bike?1.55:1.35,pz+fz*(veh.bike?.1:.5));cam.lookAt(px+fx*30,1.2,pz+fz*30)}else cam.lookAt(px,1.5,pz);
  const f=.5-.5*Math.cos(t/240*Math.PI);if((skf=(skf+1)%3)===0){skyUpdate(f,dt*3);atm(f,dt*3)}SKY.position.copy(cam.position);STAR.position.copy(cam.position);
  $('mn').textContent='💰 '+SV.m;$('pt').textContent='⚙️ '+SV.p;$('rp').textContent='🏅 '+title();$('tm').textContent='🕐 '+((8+f*14)|0)+':00 · 📍 '+DNAME[zoneOf(px)];$('ob').textContent=nb?'📍 '+nb.ft+' · '+Math.round(nd)+'م':'🛠️ مفيش أعطال.. روح الورشة';if(SV.q)$('ob').textContent+=' · 📜 '+qp();if(RUSH)$('ob').textContent+=' · 🚨 '+Math.ceil(RUSH.t)+'ث';if(GPS)$('ob').textContent+=' · 🧭 '+Math.round(GPS.d)+'م';
  if((mmf=(mmf+1)%3)===0){mx.clearRect(0,0,184,184);const mp=(x,z)=>[92+(x-px)/170*92,92+(z-pz)/170*92];mx.strokeStyle='#fff6';mx.lineWidth=2;for(const R of RD){if(R.t==='footway')continue;mx.beginPath();for(let i=0;i<R.p.length;i+=2){const q=mp(R.p[i],R.p[i+1]);i?mx.lineTo(q[0],q[1]):mx.moveTo(q[0],q[1])}mx.stroke()}
