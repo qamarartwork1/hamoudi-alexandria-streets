@@ -174,18 +174,18 @@ const cyl=(a,b,l,c,p,x,y,z,s)=>{const k=a+'_'+b+'_'+l,m=new THREE.Mesh(GC[k]||(G
 const sph=(r,c,p,x,y,z,s)=>{const m=new THREE.Mesh(SPH,mt(c));s=s||[1,1,1];m.scale.set(r*s[0],r*s[1],r*s[2]);m.position.set(x,y,z);p.add(m);return m};
 function human(o){const g=new THREE.Group(),sk=o.sk||'#c68a5a',G=(p,x,y,z)=>{const q=new THREE.Group();q.position.set(x,y,z);p.add(q);return q},dk='#8f959e';
  const hp=G(g,0,.93,0),tr=G(hp,0,.12,0);cyl(.16,.15,.2,o.pa,hp,0,.02,0,[1,.62]);cyl(.162,.162,.03,'#222',hp,0,.12,0,[1,.62]);
- cyl(.2,.17,.5,o.te,tr,0,.25,0,[1,.62]);if(!o.lt){sph(.075,o.te,tr,-.215,.46,0);sph(.075,o.te,tr,.215,.46,0)}
+ cyl(.2,.17,.5,o.te,tr,0,.25,0,[1,.62]);if(!o.lt){sph(.05,o.te,tr,-.19,.44,0,[1,.85,1]);sph(.05,o.te,tr,.19,.44,0,[1,.85,1])}
  const nk=G(tr,0,.5,0),hd=G(nk,0,.06,0);cyl(.045,.05,.1,sk,nk,0,.03,0);
  sph(.1,sk,hd,0,.1,0,[.86,1.15,.98]);if(!o.lt)sph(.045,sk,hd,0,.025,.045,[1,.8,.9]);
- const hr=new THREE.Mesh(HC,mt(o.hr));hr.scale.set(.1*.86*1.04,.115*1.04,.098*1.04);hr.position.set(0,.1,-.004);hd.add(hr);
- if(!o.lt)for(const s of [-1,1]){sph(.014,'#f4f1ea',hd,s*.036,.115,.088,[1,.8,.5]);sph(.0075,'#2a1a0e',hd,s*.036,.115,.095,[1,1,.5]);const b=bx(.04,.008,.01,'#2a1c10',s*.036,.14,.09,hd);b.rotation.z=s*.12;sph(.02,sk,hd,s*.087,.105,0,[.5,1.1,.7]);const m=bx(.012,.007,.008,'#7a3b2a',s*.022,.07,.09,hd);m.rotation.z=-s*.4}
- if(!o.lt){sph(.014,sk,hd,0,.095,.1,[1,1.3,1.1]);bx(.034,.007,.008,'#7a3b2a',0,.066,.093,hd)}
+ const hr=new THREE.Mesh(HC,mt(o.hr));hr.scale.set(.1*.86*1.09,.115*1.09,.098*1.09);hr.position.set(0,.096,-.006);hd.add(hr);
+ for(const s of [-1,1]){sph(.014,'#f4f1ea',hd,s*.036,.115,.088,[1,.8,.5]);sph(.0075,'#2a1a0e',hd,s*.036,.115,.095,[1,1,.5]);if(o.lt)continue;const b=bx(.04,.008,.01,'#2a1c10',s*.036,.14,.09,hd);b.rotation.z=s*.12;sph(.02,sk,hd,s*.087,.105,0,[.5,1.1,.7]);const m=bx(.012,.007,.008,'#7a3b2a',s*.022,.07,.09,hd);m.rotation.z=-s*.4}
+ if(!o.lt){sph(.012,sk,hd,0,.092,.096,[1,1.2,.8]);bx(.03,.006,.006,'#8a4230',0,.062,.09,hd)}
  const leg=x=>{const th=G(hp,x,0,0),kn=G(th,0,-.46,0),ft=G(kn,0,-.44,0);cyl(.088,.068,.46,o.pa,th,0,-.23,0);if(!o.lt)sph(.07,o.pa,th,0,-.46,0);cyl(.066,.05,.44,o.pa,kn,0,-.22,0);
-  if(o.h)bx(.03,.12,.1,dk,x<0?-.085:.085,-.2,.02,th);bx(.1,.07,.26,o.sh,0,-.005,.07,ft);if(!o.lt)sph(.05,o.sh,ft,0,-.005,.2,[1,.7,1]);if(o.h)for(let k=0;k<4;k++)sph(.011,'#10204a',ft,k%2?.025:-.025,.032,.0+k*.05);return[th,kn,ft]};
- const arm=x=>{const sh=G(tr,x,.46,0),el=G(sh,0,-.3,0),wr=G(el,0,-.27,0);cyl(.055,.048,.2,o.te,sh,0,-.1,0);cyl(.042,.04,.12,sk,sh,0,-.24,0);if(!o.lt)sph(.045,sk,el,0,0,0);cyl(.04,.032,.27,sk,el,0,-.135,0);if(!o.lt)sph(.042,sk,wr,0,-.03,0,[.8,1.2,.6]);if(x<0&&o.h){cyl(.037,.037,.03,'#1b1b1f',el,0,-.2,0);bx(.05,.012,.05,'#0d0d10',0,-.2,.03,el)}return[sh,el,wr]};
- const L=leg(-.095),R=leg(.095),AL=arm(-.25),AR=arm(.25);
+  if(o.h)bx(.026,.11,.085,'#4a4f57',x<0?-.078:.078,-.2,.05,th);bx(.1,.07,.26,o.sh,0,-.005,.07,ft);if(!o.lt)sph(.05,o.sh,ft,0,-.005,.2,[1,.7,1]);if(o.h)for(let k=0;k<4;k++)sph(.011,'#10204a',ft,k%2?.025:-.025,.032,.0+k*.05);return[th,kn,ft]};
+ const arm=x=>{const sh=G(tr,x,.46,0),el=G(sh,0,-.3,0),wr=G(el,0,-.27,0);cyl(.05,.045,.24,o.te,sh,0,-.12,0);cyl(.04,.038,.1,sk,sh,0,-.26,0);if(!o.lt)sph(.045,sk,el,0,0,0);cyl(.04,.032,.27,sk,el,0,-.135,0);if(!o.lt)sph(.042,sk,wr,0,-.03,0,[.8,1.2,.6]);if(x<0&&o.h){cyl(.037,.037,.03,'#1b1b1f',el,0,-.2,0);bx(.05,.012,.05,'#0d0d10',0,-.2,.03,el)}return[sh,el,wr]};
+ const L=leg(-.095),R=leg(.095),AL=arm(-.235),AR=arm(.235);AL[0].rotation.z=.07;AR[0].rotation.z=-.07;
  if(o.h){const c=cvs(128,48),q=c.getContext('2d');q.fillStyle='#fff';q.font='bold 34px Arial';q.textAlign='center';q.textBaseline='middle';q.fillText('ONYR',64,26);const p=new THREE.Mesh(new THREE.PlaneGeometry(.22,.08),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true}));p.position.set(0,.34,.127);tr.add(p);
-  const st=bx(.03,.62,.012,'#0c0c0c',0,.25,.13,tr);st.rotation.z=.62;bx(.24,.14,.09,'#0c0c0c',-.17,-.02,.13,tr);const ch=new THREE.Mesh(new THREE.TorusGeometry(.075,.004,6,18),mt('#cfd3d8'));ch.rotation.x=1.2;ch.position.set(0,.45,.06);tr.add(ch)}
+  const st=bx(.018,.5,.01,'#151517',0,.26,.118,tr);st.rotation.z=.5;bx(.19,.12,.06,'#151517',-.15,-.05,.15,tr);const ch=new THREE.Mesh(new THREE.TorusGeometry(.075,.004,6,18),mt('#cfd3d8'));ch.rotation.x=1.2;ch.position.set(0,.45,.06);tr.add(ch)}
  g.userData={hp,tr,hd,nk,L,R,AL,AR,ph:0,sm:0,lean:0};g.scale.setScalar(.94);if(!o.lt)g.traverse(m=>{if(m.isMesh)m.castShadow=true});sc.add(g);return g}
 function walk(g,sp,t,wk){const u=g.userData,dt=DT;u.sm+=(sp-u.sm)*Math.min(1,dt*7);const sm=u.sm,r=cl((sm-2.4)/2.6,0,1),w=cl(sm/1.1,0,1);u.ph+=dt*sm/(1.4+1.5*r);const a=u.ph*Math.PI*2,s=Math.sin(a),A=(.45+.4*r)*w;
  const lg=(q,ph)=>{const sa=Math.sin(a+ph),ca=Math.cos(a+ph),th=-sa*A,kn=((.12+.95*r)*Math.max(0,ca-.1)+.1*w*Math.max(0,-ca));q[0].rotation.x=th;q[1].rotation.x=kn;q[2].rotation.x=-(th+kn)*.7};lg(u.L,0);lg(u.R,Math.PI);
@@ -194,7 +194,7 @@ function walk(g,sp,t,wk){const u=g.userData,dt=DT;u.sm+=(sp-u.sm)*Math.min(1,dt*
  u.hp.position.y=.93+Math.cos(a*2)*.02*w*(1+r*1.2)-(.015+.04*r)*w;u.hp.rotation.y=-s*.1*w;u.hp.rotation.z=s*.035*w+Math.sin(t*.6)*.015*(1-w);u.tr.rotation.y=s*.16*w*(1+r*.5);u.tr.rotation.x=u.lean;u.tr.scale.y=1+Math.sin(t*1.7)*.006;
  u.hd.rotation.x=-u.lean*.8+Math.sin(t*.9)*.03*(1-w);u.hd.rotation.y=-u.tr.rotation.y*.7+Math.sin(t*.45)*.3*(1-w);
  if(wk){const h=Math.sin(t*14);u.AL[0].rotation.x=-1.25+h*.35;u.AR[0].rotation.x=-1.25-h*.35;u.AL[1].rotation.x=-.9;u.AR[1].rotation.x=-.9;u.tr.rotation.x=.35}}
-const P=human({h:1,te:'#101010',pa:'#b9bec6',sh:'#2d5bd0',hr:'#85704f'});
+const P=human({h:1,te:'#101010',pa:'#b9bec6',sh:'#2d5bd0',hr:'#2a1c12'});
 const FWL=RD.filter(r=>r.L>60&&r.t!=='service'),PED=[],PSP=[];for(let i=0;i<18;i++){const rs0=rndRoadIn(FWL,i%3,60,PSP),r=rs0.r,g=human({lt:1,te:pk(['#e63946','#2a9d8f','#f4a261','#457b9d','#e9c46a','#fff']),pa:pk(['#2b2d42','#3d405b','#6b705c']),sh:'#222',sk:pk(['#c98f64','#b57a50','#e0a98a']),hr:pk(['#222','#3a2a1a','#777'])});PED.push({g,r,s:rs0.s,dir:pk([-1,1]),cd:rnd(0,8)})}
 // ===== عربيات =====
 const gc=cvs(64,64),gq=gc.getContext('2d'),gg=gq.createRadialGradient(32,32,2,32,32,30);gg.addColorStop(0,'rgba(255,240,200,1)');gg.addColorStop(1,'rgba(255,240,200,0)');gq.fillStyle=gg;gq.fillRect(0,0,64,64);
