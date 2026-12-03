@@ -558,7 +558,7 @@ function nearCar(){let b=null,bd=ACTR;for(const c of TC){const d=hy(px-c.g.posit
 function faceSprite(g){if(!FCT)FCT=new THREE.TextureLoader().load($('av').src);const fc=new THREE.Sprite(new THREE.SpriteMaterial({map:FCT,transparent:true}));fc.scale.set(.8,.8,1);fc.position.set(-.45,1.55,.15);g.add(fc);return fc}
 function enterCar(){if(veh||mgS)return;const c=nearCar();if(!c)return;TC.splice(TC.indexOf(c),1);const g=c.g,bike=!!g.userData.hw;
  veh={g,hd:c.hd,v:Math.max(0,c.v),mx:bike?(g.userData.len>2.05?26:21):(g.userData.len>4.5?17:20),st:bike?2.8:2.1,rad:bike?1:1.9,bike,hurt:0};px=g.position.x;pz=g.position.z;
- if(bike){const r=g.children.find(o=>o.userData&&o.userData.L&&o.userData.AR);if(r){r.visible=false;veh.rr=r}P.visible=true}else{P.visible=false;veh.fc=faceSprite(g)}
+ if(bike){const r=g.children.find(o=>o.userData&&o.userData.L&&o.userData.AR);if(r){r.visible=false;veh.rr=r}P.visible=true}else{P.visible=false;}
  toast((bike?'🏍️ ركبت المركبة':'🚗 ركبت العربية')+': العصا للقيادة · اضغط 🔧 للنزول');spawnTC()}
 function exitCar(){const c=veh;if(!c)return;const g=c.g;g.visible=true;g.rotation.z=0;if(c.fc)g.remove(c.fc);const sn=Math.sin(c.hd),cs=Math.cos(c.hd),o=c.bike?1.6:2.4;px=g.position.x-cs*o;pz=g.position.z+sn*o;{const q=bpush(px,pz,.9);px=q[0];pz=q[1]}P.visible=true;P.position.y=0;pvx=pvz=0;
  if(c.my){MY.x=g.position.x;MY.z=g.position.z;MY.hd=c.hd}else{PKD.push({g,x:g.position.x,z:g.position.z,hd:c.hd,bike:c.bike});if(PKD.length>6)sc.remove(PKD.shift().g)}veh=null;toast('🚶 نزلت')}
@@ -569,7 +569,7 @@ function myCar(){const k=(SV.mc&&SV.mc.k)||'car',col=(SV.mc&&SV.mc.col)||'#c0c4c
 function makeMy(){if(!MD.ok||!MD.t.mazda)return;if(MY.g)sc.remove(MY.g);const g=myCar();if(!MY.g||MY.reset){const w=GW(-4.4,9.8);MY.x=w[0];MY.z=w[1];MY.hd=Math.atan2(GF[1],-GF[0])}MY.reset=0;g.position.set(MY.x,0,MY.z);g.rotation.y=MY.hd;MY.g=g;if(veh&&veh.my)veh.g=g;if(!MY.l)MY.l=lbl('🚗 عربيتي',0,3.8,0,'#9ad8ff',7)}
 function myUpd(){if(MD.ok&&!MY.g)makeMy();if(MY.l){MY.l.position.set(MY.x,3.8,MY.z);MY.l.visible=!!MY.g&&!veh&&hy(px-MY.x,pz-MY.z)<90}}
 const nearMy=()=>MY.g&&!veh&&hy(px-MY.x,pz-MY.z)<ACTR;
-function enterMy(){if(veh||mgS||!MY.g)return;const sp=MYS[(SV.mc&&SV.mc.k)||'car']||MYS.car;veh={g:MY.g,hd:MY.hd,v:0,mx:sp.mx,st:sp.st,rad:1.9,bike:false,hurt:0,my:1};px=MY.x;pz=MY.z;P.visible=false;veh.fc=faceSprite(MY.g);toast('🚗 ركبت عربيتك: العصا للقيادة · اضغط 🔧 للنزول')}
+function enterMy(){if(veh||mgS||!MY.g)return;const sp=MYS[(SV.mc&&SV.mc.k)||'car']||MYS.car;veh={g:MY.g,hd:MY.hd,v:0,mx:sp.mx,st:sp.st,rad:1.9,bike:false,hurt:0,my:1};px=MY.x;pz=MY.z;P.visible=false;toast('🚗 ركبت عربيتك: العصا للقيادة · اضغط 🔧 للنزول')}
 const cpd=document.createElement('div');cpd.id='cp';cpd.className='ov hide';document.body.appendChild(cpd);
 function carPanel(){$('pn').classList.add('hide');SV.own=SV.own||['car'];const cur=(SV.mc&&SV.mc.k)||'car';let h='<div class="in"><h1>🚗 عربيتي</h1><div class="sub">💰 '+Math.round(SV.m)+' · الحالية: '+MYS[cur].n+'</div>';
  Object.keys(MYS).forEach(k=>{const s=MYS[k],own=SV.own.includes(k);h+='<div class="it"><div>'+s.n+'<small>سرعة قصوى '+Math.round(s.mx*3.6)+' كم/س</small></div><button class="btn" data-a="buy:'+k+'" '+(cur===k||(!own&&SV.m<s.p)?'disabled':'')+'>'+(cur===k?'مستعملة':own?'استعمل':s.p+' 💰')+'</button></div>'});
